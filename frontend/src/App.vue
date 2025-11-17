@@ -6,28 +6,28 @@
       :destinations="destinations"
       @refresh="fetchAll"
       @delete-journey="deleteJourney"
-      @edit-journey="openEditJourney"
-      @add-destination="openAddDestination"
-      @edit-destination="openEditDestination"
+      @edit-journey="openJourneyModal"
+      @add-destination="openDestinationModal"
+      @edit-destination="openDestinationModal"
       @delete-destination="deleteDestination"
     />
 
-    <button class="btn btn-primary mt-3" @click="showAddJourneyModal = true">Add Journey</button>
+    <button class="btn btn-primary mt-3" @click="openJourneyModal()">Add Journey</button>
 
-    <JourneyModal v-if="showAddJourneyModal" @close="showAddJourneyModal = false" @saved="fetchAll" />
-
-    <JourneyEditModal v-if="showEditJourneyModal" :journey="journeyToEdit" @close="closeEditJourney" @updated="fetchAll" />
-
-    <DestinationModal
-      v-if="showAddDestinationModal"
-      :journeyId="currentJourneyId"
-      @close="closeDestinationModals"
-      @saved="fetchAll"
+    <JourneyModal
+      v-if="showJourneyModal"
+      :journey="currentJourney"
+      @close="closeJourneyModal"
+      @saved="handleJourneySaved"
+      @updated="handleJourneyUpdated"
     />
+
     <DestinationModal
-      v-if="showEditDestinationModal"
-      :destination="destinationToEdit"
-      @close="closeDestinationModals"
+      v-if="showDestinationModal"
+      :destination="currentDestination"
+      :journeyId="currentJourneyId"
+      @close="closeDestinationModal"
+      @saved="fetchAll"
       @updated="fetchAll"
     />
   </div>
@@ -36,22 +36,19 @@
 <script>
 import JourneyAccordion from "./components/JourneyAccordion.vue";
 import JourneyModal from "./components/JourneyModal.vue";
-import JourneyEditModal from "./components/JourneyEditModal.vue";
 import DestinationModal from "./components/DestinationModal.vue";
 
 export default {
-  components: { JourneyAccordion, JourneyModal, JourneyEditModal, DestinationModal },
+  components: { JourneyAccordion, JourneyModal, DestinationModal },
   data() {
     return {
       journeys: [],
       destinations: [],
-      showAddJourneyModal: false,
-      showEditJourneyModal: false,
-      journeyToEdit: null,
-      showAddDestinationModal: false,
-      showEditDestinationModal: false,
+      showJourneyModal: false,
+      currentJourney: null, // null means adding new
+      showDestinationModal: false,
+      currentDestination: null, // null means adding new
       currentJourneyId: null,
-      destinationToEdit: null,
     };
   },
   mounted() {
@@ -70,26 +67,34 @@ export default {
         this.fetchAll();
       }
     },
-    openEditJourney(journey) {
-      this.journeyToEdit = { ...journey };
-      this.showEditJourneyModal = true;
+    openJourneyModal(journey = null) {
+      this.currentJourney = journey ? { ...journey } : null;
+      this.showJourneyModal = true;
     },
-    closeEditJourney() {
-      this.showEditJourneyModal = false;
-      this.journeyToEdit = null;
+    closeJourneyModal() {
+      this.showJourneyModal = false;
+      this.currentJourney = null;
     },
-    openAddDestination(journeyId) {
-      this.currentJourneyId = journeyId;
-      this.showAddDestinationModal = true;
+    handleJourneySaved() {
+      this.fetchAll();
+      this.closeJourneyModal();
     },
-    openEditDestination(destination) {
-      this.destinationToEdit = { ...destination };
-      this.showEditDestinationModal = true;
+    handleJourneyUpdated() {
+      this.fetchAll();
+      this.closeJourneyModal();
     },
-    closeDestinationModals() {
-      this.showAddDestinationModal = false;
-      this.showEditDestinationModal = false;
-      this.destinationToEdit = null;
+    openDestinationModal(payload) {
+      if (payload.destination) {
+        this.currentDestination = { ...payload.destination };
+      } else {
+        this.currentDestination = null;
+      }
+      this.currentJourneyId = payload.journeyId || null;
+      this.showDestinationModal = true;
+    },
+    closeDestinationModal() {
+      this.showDestinationModal = false;
+      this.currentDestination = null;
       this.currentJourneyId = null;
     },
     async deleteDestination(destination) {
