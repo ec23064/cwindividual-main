@@ -53,29 +53,19 @@ export default {
   methods: {
     async save() {
       const url = this.isEdit
-        ? `http://localhost:8000/api/destinations/${this.localDestination.id}/`
-        : "http://localhost:8000/api/destinations/";
+        ? `http://10.6.52.48:8000/api/destinations/${this.localDestination.id}/`
+        : "http://10.6.52.48:8000/api/destinations/";
 
       const method = this.isEdit ? "PUT" : "POST";
 
-      try {
-        const response = await fetch(url, {
-          method: method,
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(this.localDestination),
-        });
+      const response = await fetch(url, {
+        method: method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(this.localDestination),
+      });
 
-        if (!response.ok) {
-          this.error = `Failed to ${this.isEdit ? "update" : "add"} destination.`;
-          return;
-        }
-        this.$emit(this.isEdit ? "updated" : "saved");
-        this.$emit("close");
-      } catch (error) {
-        this.error = "Network error, please try again.";
-      }
+      this.$emit(this.isEdit ? "updated" : "saved");
+      this.$emit("close");
     },
   },
 };

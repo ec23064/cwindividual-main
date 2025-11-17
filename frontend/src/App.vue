@@ -59,14 +59,14 @@ export default {
   },
   methods: {
     async fetchAll() {
-      const journeyRes = await fetch("http://localhost:8000/api/journeys/");
+      const journeyRes = await fetch("http://10.6.52.48:8000/api/journeys/");
       this.journeys = await journeyRes.json();
-      const destRes = await fetch("http://localhost:8000/api/destinations/");
+      const destRes = await fetch("http://10.6.52.48:8000/api/destinations/");
       this.destinations = await destRes.json();
     },
     async deleteJourney(journey) {
       if (confirm(`Delete journey: ${journey.name}?`)) {
-        await fetch(`http://localhost:8000/api/journeys/${journey.id}/`, { method: "DELETE" });
+        await fetch(`http://10.6.52.48:8000/api/journeys/${journey.id}/`, { method: "DELETE" });
         this.fetchAll();
       }
     },
@@ -94,7 +94,7 @@ export default {
     },
     async deleteDestination(destination) {
       if (confirm(`Delete destination: ${destination.place}?`)) {
-        await fetch(`http://localhost:8000/api/destinations/${destination.id}/`, { method: "DELETE" });
+        await fetch(`http://10.6.52.48:8000/api/destinations/${destination.id}/`, { method: "DELETE" });
         this.fetchAll();
       }
     },

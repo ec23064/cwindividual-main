@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-^g5gd8(knz%7$!8o5chlb)wn+=bh&-q!-hsbn=jaf^*0=*js_$
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "localhost",
+    "127.0.0.1",
+    "10.6.52.48",  # <-- add your Mac's IP here
+]
 
 
 # Application definition
@@ -53,7 +57,7 @@ MIDDLEWARE = [
 ]
 
 CORS_ALLOWED_ORIGINS = [
-    'http://localhost:5173',
+    'http://10.6.52.48:5173',
 ]
 
 ROOT_URLCONF = 'backend.urls'

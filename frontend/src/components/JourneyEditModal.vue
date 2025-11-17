@@ -15,7 +15,6 @@
             <input type="checkbox" id="confirmed" v-model="localJourney.is_confirmed" class="form-check-input" />
             <label for="confirmed" class="form-check-label">Confirmed</label>
           </div>
-          <div v-if="error" class="text-danger mt-2">{{ error }}</div>
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" @click="$emit('close')">Close</button>
@@ -32,26 +31,19 @@ export default {
   data() {
     return {
       localJourney: { ...this.journey },
-      error: ''
     };
   },
   methods: {
     async saveEdit() {
-      try {
-        const response = await fetch(`http://localhost:8000/api/journeys/${this.localJourney.id}/`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(this.localJourney)
-        });
-        if (!response.ok) {
-          this.error = "Failed to update journey.";
-          return;
-        }
-        this.$emit("updated");
-        this.$emit("close");
-      } catch (err) {
-        this.error = "Network error, please try again.";
-      }
+      const response = await fetch(`http://10.6.52.48:8000/api/journeys/${this.localJourney.id}/`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(this.localJourney)
+      });
+
+      // Emit 'updated' and 'close' assuming success (no error check)
+      this.$emit("updated");
+      this.$emit("close");
     }
   }
 };
