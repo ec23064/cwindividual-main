@@ -3,6 +3,7 @@
     <div v-for="dest in filteredDestinations" :key="dest.id" class="m-2 p-2 border rounded">
       <h6>{{ dest.place }} ({{ dest.arrival_date }})</h6>
       <p>{{ dest.details }}</p>
+      <p>Length of stay: {{ dest.length_of_stay }} day{{ dest.length_of_stay === 1 ? '' : 's' }}</p>
       <p>
         Visited: 
         <span :class="{'text-success': dest.is_visited, 'text-danger': !dest.is_visited}">

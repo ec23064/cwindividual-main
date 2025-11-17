@@ -49,8 +49,8 @@ export default {
   methods: {
     async save() {
       const url = this.isEdit
-        ? `http://10.6.52.48:8000/api/journeys/${this.localJourney.id}/`
-        : "http://10.6.52.48:8000/api/journeys/";
+        ? `http://localhost:8000/api/journeys/${this.localJourney.id}/`
+        : "http://localhost:8000/api/journeys/";
 
       const method = this.isEdit ? "PUT" : "POST";
 

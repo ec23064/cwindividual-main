@@ -53,8 +53,8 @@ export default {
   methods: {
     async save() {
       const url = this.isEdit
-        ? `http://10.6.52.48:8000/api/destinations/${this.localDestination.id}/`
-        : "http://10.6.52.48:8000/api/destinations/";
+        ? `http://localhost:8000/api/destinations/${this.localDestination.id}/`
+        : "http://localhost:8000/api/destinations/";
 
       const method = this.isEdit ? "PUT" : "POST";
 

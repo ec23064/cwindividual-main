@@ -7,8 +7,8 @@
       @refresh="fetchAll"
       @delete-journey="deleteJourney"
       @edit-journey="openJourneyModal"
-      @add-destination="openDestinationModal"
-      @edit-destination="openDestinationModal"
+      @add-destination="openAddDestination"
+      @edit-destination="openEditDestination"
       @delete-destination="deleteDestination"
     />
 
@@ -45,9 +45,9 @@ export default {
       journeys: [],
       destinations: [],
       showJourneyModal: false,
-      currentJourney: null, // null means adding new
+      currentJourney: null,
       showDestinationModal: false,
-      currentDestination: null, // null means adding new
+      currentDestination: null,
       currentJourneyId: null,
     };
   },
@@ -56,14 +56,14 @@ export default {
   },
   methods: {
     async fetchAll() {
-      const journeyRes = await fetch("http://10.6.52.48:8000/api/journeys/");
+      const journeyRes = await fetch("http://localhost:8000/api/journeys/");
       this.journeys = await journeyRes.json();
-      const destRes = await fetch("http://10.6.52.48:8000/api/destinations/");
+      const destRes = await fetch("http://localhost:8000/api/destinations/");
       this.destinations = await destRes.json();
     },
     async deleteJourney(journey) {
       if (confirm(`Delete journey: ${journey.name}?`)) {
-        await fetch(`http://10.6.52.48:8000/api/journeys/${journey.id}/`, { method: "DELETE" });
+        await fetch(`http://localhost:8000/api/journeys/${journey.id}/`, { method: "DELETE" });
         this.fetchAll();
       }
     },
@@ -83,13 +83,15 @@ export default {
       this.fetchAll();
       this.closeJourneyModal();
     },
-    openDestinationModal(payload) {
-      if (payload.destination) {
-        this.currentDestination = { ...payload.destination };
-      } else {
-        this.currentDestination = null;
-      }
-      this.currentJourneyId = payload.journeyId || null;
+
+    openAddDestination(journeyId) {
+      this.currentDestination = null;
+      this.currentJourneyId = journeyId;
+      this.showDestinationModal = true;
+    },
+    openEditDestination(destination) {
+      this.currentDestination = { ...destination };
+      this.currentJourneyId = null;
       this.showDestinationModal = true;
     },
     closeDestinationModal() {
@@ -99,7 +101,7 @@ export default {
     },
     async deleteDestination(destination) {
       if (confirm(`Delete destination: ${destination.place}?`)) {
-        await fetch(`http://10.6.52.48:8000/api/destinations/${destination.id}/`, { method: "DELETE" });
+        await fetch(`http://localhost:8000/api/destinations/${destination.id}/`, { method: "DELETE" });
         this.fetchAll();
       }
     },
